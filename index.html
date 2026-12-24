@@ -62,7 +62,6 @@
     display:flex;align-items:center;justify-content:center;
     font-weight:600;font-size:13px;color:#fff;flex:none;letter-spacing:.02em;
   }
-  .site-header h1{font-size:15px;margin:0;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
   .site-header p{margin:0;font-size:12px;color:var(--muted-2);line-height:1.4}
   .site-nav{margin-left:auto;display:flex;gap:22px;align-items:center}
   .site-nav a{font-size:14px;font-weight:500;color:var(--ink-2)}
@@ -77,12 +76,12 @@
     padding:6px 15px;border-radius:var(--r-pill);margin-bottom:26px;
   }
   .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);flex:none}
-  .hero h2{
+  .hero h1{
     font-size:60px;line-height:1.06;margin:0 0 22px;
     font-weight:700;letter-spacing:-.026em;
     max-width:840px;margin-left:auto;margin-right:auto;color:var(--ink);
   }
-  .hero h2 em{color:var(--teal);font-style:normal}
+  .hero h1 em{color:var(--teal);font-style:normal}
   .hero .lede{
     font-size:19px;line-height:1.55;color:var(--muted);
     max-width:660px;margin:0 auto 36px;letter-spacing:-.005em;
@@ -209,7 +208,8 @@
   }
   @media (max-width:640px){
     .hero{padding:64px 0 56px}
-    .hero h2{font-size:38px;letter-spacing:-.02em}
+    .site-header p{display:none}
+    .hero h1{font-size:38px;letter-spacing:-.02em}
     .hero .lede{font-size:17px}
     section{padding:60px 0}
     .section-head h3{font-size:28px}
@@ -247,7 +247,6 @@
   <div class="wrap">
     <div class="mark">CA</div>
     <div>
-      <h1>CompliAI Dental</h1>
       <p>Dental AI compliance screening, built by AI4This</p>
     </div>
     <nav class="site-nav">
@@ -261,7 +260,7 @@
 <!-- HERO -->
 <div class="hero">
   <div class="wrap">
-    <h2>Dental AI compliance, <em>instantly screened</em></h2>
+    <h1>Dental AI compliance, <em>instantly screened</em></h1>
     <p class="lede"><b>A compliance engine purpose-built for dentistry.</b> Ten regulatory rules. Instant structured verdicts. Less guesswork. Wherever you practise, CompliAI Dental helps you understand the next safe step before a single patient interaction.</p>
     <a class="cta" href="#demo">Test a scenario now</a>
     <div class="regrow">
