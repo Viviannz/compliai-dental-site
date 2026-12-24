@@ -57,7 +57,6 @@
     font-weight:600;font-size:13px;color:#fff;flex:none;letter-spacing:.02em;
     text-decoration:none;
   }
-  .site-header h1{font-size:15px;margin:0;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
   .site-header p{margin:0;font-size:12px;color:var(--muted-2);line-height:1.4}
   .site-nav{margin-left:auto;display:flex;gap:22px;align-items:center}
   .site-nav a{font-size:14px;font-weight:500;color:var(--ink-2)}
@@ -65,7 +64,7 @@
 
   /* Title block */
   .doc-head{padding:72px 0 40px;text-align:center;border-bottom:1px solid var(--line)}
-  .doc-head h2{
+  .doc-head h1{
     font-size:44px;line-height:1.1;margin:0 0 16px;
     font-weight:700;letter-spacing:-.024em;color:var(--ink);
   }
@@ -136,9 +135,10 @@
 
   @media (max-width:640px){
     .doc-head{padding:52px 0 32px}
-    .doc-head h2{font-size:31px}
+    .doc-head h1{font-size:31px}
     .sec{padding:44px 0}
     .sec h3{font-size:24px}
+    .site-header p{display:none}
     .site-nav{gap:16px}
   }
 </style>
@@ -147,9 +147,8 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="mark" href="/">CA</a>
+    <a class="mark" href="/" aria-label="CompliAI Dental home">CA</a>
     <div>
-      <h1>CompliAI Dental</h1>
       <p>Dental AI compliance screening, built by AI4This</p>
     </div>
     <nav class="site-nav">
@@ -162,7 +161,7 @@
 
 <div class="doc-head">
   <div class="doc">
-    <h2>Terms, disclaimer and privacy policy</h2>
+    <h1>Terms, disclaimer and privacy policy</h1>
     <div class="meta">
       <span>Version 1.0</span>
       <span>Effective May 2026</span>

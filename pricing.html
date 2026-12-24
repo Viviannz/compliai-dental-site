@@ -52,7 +52,6 @@
     display:flex;align-items:center;justify-content:center;
     font-weight:600;font-size:13px;color:#fff;flex:none;letter-spacing:.02em;
   }
-  .site-header h1{font-size:15px;margin:0;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
   .site-header p{margin:0;font-size:12px;color:var(--muted-2);line-height:1.4}
   .site-nav{margin-left:auto;display:flex;gap:22px;align-items:center}
   .site-nav a{font-size:14px;font-weight:500;color:var(--ink-2)}
@@ -68,11 +67,11 @@
     padding:6px 15px;border-radius:var(--r-pill);margin-bottom:24px;
   }
   .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);flex:none}
-  .hero h2{
+  .hero h1{
     font-size:52px;line-height:1.08;margin:0 auto 18px;max-width:900px;
     font-weight:700;letter-spacing:-.025em;
   }
-  .hero h2 em{color:var(--teal);font-style:normal}
+  .hero h1 em{color:var(--teal);font-style:normal}
   .hero .lede{font-size:19px;line-height:1.55;color:var(--muted);max-width:620px;margin:0 auto}
 
   /* ---------- Plans ---------- */
@@ -183,7 +182,7 @@
   }
   @media (max-width:640px){
     .hero{padding:60px 0 28px}
-    .hero h2{font-size:36px;letter-spacing:-.02em}
+    .hero h1{font-size:36px;letter-spacing:-.02em}
     .hero .lede{font-size:17px}
     section{padding:60px 0}
     .section-head h3{font-size:27px}
@@ -196,10 +195,9 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/">
+    <a class="brand" href="/" aria-label="CompliAI Dental home">
       <div class="mark">CA</div>
       <div>
-        <h1>CompliAI Dental</h1>
         <p>Dental AI compliance screening, built by AI4This</p>
       </div>
     </a>
@@ -214,7 +212,7 @@
 <div class="hero">
   <div class="wrap">
     <div class="pill">7-day free trial</div>
-    <h2>Simple pricing for <em>safer dental AI</em></h2>
+    <h1>Simple pricing for <em>safer dental AI</em></h1>
     <p class="lede">Try the screener free for seven days. If it earns its place in your workflow, keep going monthly or save with an annual plan.</p>
   </div>
 </div>

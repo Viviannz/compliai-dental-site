@@ -64,7 +64,6 @@
     display:flex;align-items:center;justify-content:center;
     font-weight:600;font-size:13px;color:#fff;flex:none;letter-spacing:.02em;text-decoration:none;
   }
-  .site-header h1{font-size:15px;margin:0;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
   .site-header p{margin:0;font-size:12px;color:var(--muted-2);line-height:1.4}
   .site-nav{margin-left:auto;display:flex;gap:22px;align-items:center}
   .site-nav a{font-size:14px;font-weight:500;color:var(--ink-2)}
@@ -72,7 +71,7 @@
 
   .post-head{padding:64px 0 36px;text-align:center;border-bottom:1px solid var(--line)}
   .post-head .kicker{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:600;margin-bottom:16px}
-  .post-head h2{font-size:44px;line-height:1.12;margin:0 auto 18px;font-weight:700;letter-spacing:-.026em;max-width:760px}
+  .post-head h1{font-size:44px;line-height:1.12;margin:0 auto 18px;font-weight:700;letter-spacing:-.026em;max-width:760px}
   .post-head .meta{font-size:14px;color:var(--muted-2)}
 
   article{padding:48px 0 24px;font-size:17.5px;color:var(--ink-2)}
@@ -115,9 +114,10 @@
 
   @media (max-width:640px){
     .post-head{padding:44px 0 28px}
-    .post-head h2{font-size:31px}
+    .post-head h1{font-size:31px}
     article{font-size:16.5px}
     article h3{font-size:22px}
+    .site-header p{display:none}
     .site-nav{gap:16px}
   }
 </style>
@@ -126,9 +126,8 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="mark" href="/">CA</a>
+    <a class="mark" href="/" aria-label="CompliAI Dental home">CA</a>
     <div>
-      <h1>CompliAI Dental</h1>
       <p>Dental AI compliance screening, built by AI4This</p>
     </div>
     <nav class="site-nav">
@@ -142,7 +141,7 @@
 <div class="post-head">
   <div class="doc">
     <div class="kicker">{{KICKER}}</div>
-    <h2>{{TITLE}}</h2>
+    <h1>{{TITLE}}</h1>
     <div class="meta">{{DATE_READABLE}} · {{READ_TIME}} min read</div>
   </div>
 </div>
