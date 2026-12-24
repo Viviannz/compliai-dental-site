@@ -57,11 +57,8 @@
     border-bottom:1px solid var(--line);
   }
   .site-header .wrap{display:flex;align-items:center;gap:13px;height:60px}
-  .mark{
-    width:34px;height:34px;border-radius:9px;background:var(--teal);
-    display:flex;align-items:center;justify-content:center;
-    font-weight:600;font-size:13px;color:#fff;flex:none;letter-spacing:.02em;
-  }
+  .mark{display:flex;flex:none}
+  .mark img{display:block}
   .site-header p{margin:0;font-size:12px;color:var(--muted-2);line-height:1.4}
   .site-nav{margin-left:auto;display:flex;gap:22px;align-items:center}
   .site-nav a{font-size:14px;font-weight:500;color:var(--ink-2)}
@@ -245,7 +242,7 @@
 
 <header class="site-header">
   <div class="wrap">
-    <div class="mark">CA</div>
+    <div class="mark"><img src="/images/logo.png" alt="CompliAI Dental" width="29" height="40"></div>
     <div>
       <p>Dental AI compliance screening, built by AI4This</p>
     </div>
