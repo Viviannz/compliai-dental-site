@@ -9,6 +9,7 @@ Source for **dentalcompliance.app**. Static site, no build step, deployed via Ne
 |---|---|
 | `index.html` | Homepage. Contains the Pickaxe screener embed. |
 | `pricing.html` | Plans and free trial. Served at `/pricing`. Prices must match the Pickaxe access groups. |
+| `use-cases.html` | Library of dental AI use cases with verdicts. Served at `/use-cases`. |
 | `terms.html` | Terms, disclaimer, privacy policy, verdict key. Served at `/terms`. |
 | `blog/index.html` | Blog listing. Served at `/blog`. |
 | `blog/<slug>.html` | An individual post. Served at `/blog/<slug>`. |
@@ -24,6 +25,18 @@ Source for **dentalcompliance.app**. Static site, no build step, deployed via Ne
 5. Add the post URL to `sitemap.xml`.
 6. Commit and push. Netlify deploys in about thirty seconds.
 
+## Adding a use case card
+
+1. In `use-cases.html`, copy an `<article class="case ...">` block between the
+   `CASES:START` / `CASES:END` markers.
+2. Give it a new `id`, and set `data-category`, `data-verdict` (`green`, `amber` or `red`)
+   and `data-country`. The verdict colour is also a class on the `<article>`.
+3. Update the checked date and the country named in the last line of the card.
+4. For a new category or country, add a matching filter button. The country filter
+   appears by itself once cards for two countries exist.
+
+Every card is approved by Dr Vivian before it goes live. Sponsors never affect a verdict.
+
 ## Cross-posting with Dental Amplify
 
 The same post may run in full on both dentalcompliance.app and dentalamplify.com
@@ -38,6 +51,7 @@ practice-growth pieces belong on Dental Amplify.
 
 - Do not change the Pickaxe deployment id `deployment-578811f3-bff2-4778-8bf0-e2786066e08f` (swapped 9 Oct 2026; loaded via studio.pickaxe.co bundle.js)
   or remove the `<div>` that carries it.
+- The screener is embedded on both `index.html` and `use-cases.html`. Change both together, one embed per page.
 - Do not remove the Pickaxe loader script before `</body>`.
 - Do not remove the disclaimer from the footer or from under the screener.
 - The screener's brain, its email gate and its theme all live in Pickaxe Studio,
