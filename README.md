@@ -51,6 +51,7 @@ practice-growth pieces belong on Dental Amplify.
 
 - Do not change the Pickaxe deployment id `deployment-578811f3-bff2-4778-8bf0-e2786066e08f` (swapped 9 Oct 2026; loaded via studio.pickaxe.co bundle.js)
   or remove the `<div>` that carries it.
+- The screener is embedded on both `index.html` and `use-cases.html`. Change both together, one embed per page.
 - Do not remove the Pickaxe loader script before `</body>`.
 - Do not remove the disclaimer from the footer or from under the screener.
 - The screener's brain, its email gate and its theme all live in Pickaxe Studio,

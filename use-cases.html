@@ -62,8 +62,9 @@
   /* ---------- Use cases ---------- */
   .site-nav a[aria-current="page"]{color:var(--teal-dark)}
   [hidden]{display:none !important}
+  .doc-head .cta{margin-top:24px}
   .doc-head .status{
-    display:inline-block;margin-top:22px;font-size:14px;font-weight:600;
+    display:inline-block;margin-top:18px;font-size:14px;font-weight:600;
     color:#6b5010;background:#fdf6e8;border:1px solid #f0e0bd;
     border-radius:var(--r-pill);padding:7px 16px;
   }
@@ -107,12 +108,36 @@
   .basis p{margin:0 0 6px;font-size:14px;color:var(--muted)}
   .elsewhere{margin:12px 0 0;font-size:14.5px;color:var(--muted)}
 
+  .try{
+    display:inline-block;margin-top:14px;border:1px solid var(--teal-dark);
+    border-radius:var(--r-pill);padding:9px 20px;font-size:15px;font-weight:600;
+  }
+  .try:hover{background:var(--teal-tint);text-decoration:none}
+  .checkpoint{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;
+    background:var(--teal-tint);border-radius:var(--r-card);padding:24px 32px;
+  }
+  .checkpoint p{margin:0;font-size:17px}
+  .checkpoint .cta{margin-top:0}
+  .screener{margin-top:64px;scroll-margin-top:84px}
+  .screener h2{margin:0 0 10px;font-size:34px;line-height:1.15;letter-spacing:-.022em}
+  .screener > p{margin:0 0 10px;color:var(--ink-2)}
+  .screener .safe{font-weight:600;color:var(--ink)}
+  .screener-card{
+    margin-top:20px;background:var(--white);border:1px solid var(--line);
+    border-radius:var(--r-card);overflow:hidden;min-height:120px;
+    box-shadow:0 12px 34px rgba(0,0,0,.06);
+  }
+  .screener-card .pickaxe-embed > div{max-width:100% !important;width:100% !important}
+  .screener .screener-note{margin-top:16px;font-size:14px;color:var(--muted)}
+
   .none{text-align:center;padding:48px 24px}
   .about{margin-top:56px;padding:36px 32px;background:var(--grey-1);border-radius:var(--r-card)}
   .about h2{margin:0 0 12px;font-size:24px;letter-spacing:-.018em}
   .about p{margin:0 0 14px;max-width:70ch;color:var(--ink-2)}
   .about .g{color:var(--green)} .about .a{color:var(--amber)} .about .r{color:var(--red)}
-  main .cta{
+  .status-line{margin:0}
+  .doc-head .cta,main .cta{
     display:inline-block;margin-top:8px;background:var(--teal-dark);color:#fff;
     font-weight:600;padding:13px 28px;border-radius:var(--r-pill);
   }
@@ -134,7 +159,7 @@
       <a href="/use-cases" aria-current="page">Use cases</a>
       <a href="/blog">Blog</a>
       <a href="/pricing">Pricing</a>
-      <a href="/#demo">Screener</a>
+      <a href="#demo">Screener</a>
     </nav>
   </div>
 </header>
@@ -143,8 +168,9 @@
   <div class="wrap">
     <h1>Can we use AI for that?</h1>
     <p>Everyday ways dental practices want to use AI, each with a clear verdict, the reason, and what to do safely.</p>
+    <a class="cta" href="#demo">Test your own scenario</a>
     <!-- APPROVAL NOTE: remove this line once Dr Vivian has approved the cards. -->
-    <p class="status">Sample cards, awaiting Dr Vivian’s approval</p>
+    <p class="status-line"><span class="status">Sample cards, awaiting Dr Vivian’s approval</span></p>
   </div>
 </div>
 
@@ -211,7 +237,8 @@
           <p>Checked 25 December 2026.</p>
           </div>
         </details>
-        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="#demo" data-try>Screen it in the Dental Compliance web app</a></p>
+        <a class="try" href="#demo" data-try>Test your own version</a>
       </article>
       <article class="case red" id="chatbot-emergency-advice" data-category="reception" data-verdict="red" data-country="uk">
         <div class="case-top">
@@ -238,7 +265,8 @@
           <p>Checked 25 December 2026.</p>
           </div>
         </details>
-        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="#demo" data-try>Screen it in the Dental Compliance web app</a></p>
+        <a class="try" href="#demo" data-try>Test your own version</a>
       </article>
       <article class="case amber" id="ai-scribe-in-surgery" data-category="clinical-notes" data-verdict="amber" data-country="uk">
         <div class="case-top">
@@ -266,7 +294,8 @@
           <p>Checked 25 December 2026.</p>
           </div>
         </details>
-        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="#demo" data-try>Screen it in the Dental Compliance web app</a></p>
+        <a class="try" href="#demo" data-try>Test your own version</a>
       </article>
       <article class="case red" id="names-removed-personal-account" data-category="clinical-notes" data-verdict="red" data-country="uk">
         <div class="case-top">
@@ -293,7 +322,8 @@
           <p>Checked 25 December 2026.</p>
           </div>
         </details>
-        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="#demo" data-try>Screen it in the Dental Compliance web app</a></p>
+        <a class="try" href="#demo" data-try>Test your own version</a>
       </article>
       <article class="case green" id="ai-drafted-gum-health-article" data-category="marketing" data-verdict="green" data-country="uk">
         <div class="case-top">
@@ -320,8 +350,13 @@
           <p>Checked 25 December 2026.</p>
           </div>
         </details>
-        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="#demo" data-try>Screen it in the Dental Compliance web app</a></p>
+        <a class="try" href="#demo" data-try>Test your own version</a>
       </article>
+      <aside class="checkpoint">
+        <p><b>Is your situation different?</b> Describe it in your own words and get a verdict.</p>
+        <a class="cta" href="#demo">Test your own scenario</a>
+      </aside>
       <article class="case red" id="ai-enhanced-before-and-after" data-category="marketing" data-verdict="red" data-country="uk">
         <div class="case-top">
           <span class="verdict">Red: prohibited</span>
@@ -347,7 +382,8 @@
           <p>Checked 25 December 2026.</p>
           </div>
         </details>
-        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="#demo" data-try>Screen it in the Dental Compliance web app</a></p>
+        <a class="try" href="#demo" data-try>Test your own version</a>
       </article>
       <article class="case amber" id="ai-clone-explainer-video" data-category="marketing" data-verdict="amber" data-country="uk">
         <div class="case-top">
@@ -376,7 +412,8 @@
           <p>Checked 25 December 2026.</p>
           </div>
         </details>
-        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="#demo" data-try>Screen it in the Dental Compliance web app</a></p>
+        <a class="try" href="#demo" data-try>Test your own version</a>
       </article>
       <article class="case red" id="ai-video-replaces-consent" data-category="consent" data-verdict="red" data-country="uk">
         <div class="case-top">
@@ -403,7 +440,8 @@
           <p>Checked 25 December 2026.</p>
           </div>
         </details>
-        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="#demo" data-try>Screen it in the Dental Compliance web app</a></p>
+        <a class="try" href="#demo" data-try>Test your own version</a>
       </article>
       <article class="case amber" id="ai-decay-detection-on-xrays" data-category="imaging" data-verdict="amber" data-country="uk">
         <div class="case-top">
@@ -431,7 +469,8 @@
           <p>Checked 25 December 2026.</p>
           </div>
         </details>
-        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="#demo" data-try>Screen it in the Dental Compliance web app</a></p>
+        <a class="try" href="#demo" data-try>Test your own version</a>
       </article>
       <article class="case green" id="ai-role-play-invented-patients" data-category="team-training" data-verdict="green" data-country="uk">
         <div class="case-top">
@@ -458,22 +497,34 @@
           <p>Checked 25 December 2026.</p>
           </div>
         </details>
-        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="#demo" data-try>Screen it in the Dental Compliance web app</a></p>
+        <a class="try" href="#demo" data-try>Test your own version</a>
       </article>
     </div>
     <!-- CASES:END -->
 
     <div class="none" hidden>
       <p>No card matches that yet.</p>
-      <a class="cta" href="/#demo">Screen your own scenario</a>
+      <a class="cta" href="#demo">Test your own scenario</a>
     </div>
+
+    <section class="screener" id="demo">
+      <h2>Test your own scenario</h2>
+      <p>Describe what you want to do with AI, and say which country you practise in.</p>
+      <p class="safe">Please leave out patient details: no names, dates of birth, notes, photos or X-rays.</p>
+      <div class="screener-card">
+        <!-- Pickaxe deployment: the same screener as the homepage. One embed per page. -->
+        <div id="deployment-578811f3-bff2-4778-8bf0-e2786066e08f"></div>
+      </div>
+      <p class="screener-note">Screening tool, not legal advice. <a href="/terms">Full terms and disclaimer</a></p>
+    </section>
 
     <section class="about">
       <h2>How to read these cards</h2>
       <p>The scenarios are invented to illustrate common questions. They were drafted and screened with AI help. No real patient, practice or supplier is described.</p>
       <p><b class="g">Green</b> means no issue was identified as described. <b class="a">Amber</b> means steps or specialist advice are needed first. <b class="r">Red</b> means not as described: it needs a redesign.</p>
       <p>Your own set-up may change the answer. The full wording is in our <a href="/terms#verdicts">verdict key</a>.</p>
-      <a class="cta" href="/#demo">Screen your own scenario</a>
+      <a class="cta" href="#demo">Test your own scenario</a>
     </section>
   </div>
 </main>
@@ -487,6 +538,9 @@
   </div>
 </footer>
 
+<!-- Pickaxe embed loader (must stay for the screener to render). -->
+<script src="https://studio.pickaxe.co/api/embed/bundle.js" defer></script>
+
 <script>
 (function () {
   var chosen = { category: 'all', verdict: 'all', country: 'all' };
@@ -495,6 +549,7 @@
   var panel = document.querySelector('.filters');
   var count = document.querySelector('.count');
   var none = document.querySelector('.none');
+  var checkpoint = document.querySelector('.checkpoint');
 
   function apply() {
     var shown = 0;
@@ -510,6 +565,7 @@
     });
     count.textContent = shown + (shown === 1 ? ' card' : ' cards');
     none.hidden = shown > 0;
+    checkpoint.hidden = shown < cards.length;
   }
 
   buttons.forEach(function (b) {
@@ -529,6 +585,31 @@
     card.querySelector('details').open = true;
     card.scrollIntoView();
   }
+
+  // A card's links put its scenario in the screener, ready to edit. The widget
+  // is React-controlled, so its value needs the native setter and an input
+  // event. Anything the visitor has typed is left alone.
+  var filled = '';
+  function fill(text) {
+    var ta = document.querySelector('#deployment-578811f3-bff2-4778-8bf0-e2786066e08f textarea');
+    if (!ta) return false;
+    if (ta.value && ta.value !== filled) return true;
+    Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set.call(ta, text);
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+    filled = text;
+    return true;
+  }
+  document.querySelectorAll('[data-try]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var scenario = link.closest('.case').querySelector('.scenario').textContent;
+      var text = 'I practise in [your country]. My scenario: ' + scenario;
+      var tries = 0;
+      (function attempt() {
+        if (fill(text) || ++tries > 20) return;
+        setTimeout(attempt, 150);
+      })();
+    });
+  });
 
   var countries = {};
   cards.forEach(function (c) { countries[c.dataset.country] = true; });
