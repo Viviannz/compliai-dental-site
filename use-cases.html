@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dental AI use cases | Dental Compliance</title>
+<meta name="description" content="Everyday ways dental practices want to use AI, each with a green, amber or red compliance verdict, the reason, and what to do safely. UK examples." />
+<meta name="theme-color" content="#ffffff" />
+<link rel="canonical" href="https://dentalcompliance.app/use-cases" />
+<style>  :root{
+    --white:#ffffff; --grey-1:#f5f5f7; --grey-2:#fafafa;
+    --ink:#1d1d1f; --ink-2:#424245; --muted:#6e6e73; --muted-2:#86868b;
+    --line:#e8e8ed; --line-2:#d2d2d7;
+    --teal:#0f9e9e; --teal-dark:#0c8585; --teal-tint:#e6f6f6;
+    --green:#1a7f4b; --amber:#8f5a00; --red:#c0392b;
+    --r-card:18px; --r-pill:980px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--white);line-height:1.6;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .site-header{
+    position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-header .wrap{display:flex;align-items:center;gap:13px;height:60px}
+  .mark{display:flex;flex:none}
+  .mark img{display:block}
+  .site-header p{margin:0;font-size:12px;color:var(--muted-2);line-height:1.4}
+  .site-nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+  .site-nav a{font-size:14px;font-weight:500;color:var(--ink-2)}
+  .site-nav a:hover{color:var(--teal);text-decoration:none}
+
+  .doc-head{padding:72px 0 48px;text-align:center;border-bottom:1px solid var(--line)}
+  .doc-head h1{font-size:48px;line-height:1.08;margin:0 0 16px;font-weight:700;letter-spacing:-.026em}
+  .doc-head p{font-size:18px;color:var(--muted);margin:0 auto;max-width:600px}
+
+  .site-footer{
+    background:var(--white);border-top:1px solid var(--line);
+    color:var(--muted);padding:44px 0;text-align:center;font-size:14px;
+  }
+  .site-footer b{color:var(--ink);font-weight:600}
+  .site-footer .disc{margin:16px auto 0;font-size:12px;color:var(--muted-2);line-height:1.7;max-width:660px}
+
+  @media (max-width:640px){
+    .doc-head{padding:52px 0 36px}
+    .doc-head h1{font-size:33px}
+    .site-header p{display:none}
+    .site-nav{gap:16px}
+  }
+
+  /* ---------- Use cases ---------- */
+  .site-nav a[aria-current="page"]{color:var(--teal-dark)}
+  [hidden]{display:none !important}
+  .doc-head .status{
+    display:inline-block;margin-top:22px;font-size:14px;font-weight:600;
+    color:#6b5010;background:#fdf6e8;border:1px solid #f0e0bd;
+    border-radius:var(--r-pill);padding:7px 16px;
+  }
+  main{padding:40px 0 88px}
+  main a{color:var(--teal-dark)}
+  .filters{display:grid;gap:14px;margin-bottom:20px}
+  .filters fieldset{border:0;margin:0;padding:0;min-width:0}
+  .filters legend{padding:0;margin-bottom:8px;font-size:14px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips button{
+    font:inherit;font-size:14.5px;font-weight:500;color:var(--ink-2);
+    background:var(--white);border:1px solid var(--line-2);border-radius:var(--r-pill);
+    min-height:44px;padding:8px 17px;cursor:pointer;
+  }
+  .chips button:hover{border-color:var(--teal)}
+  .chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chips .green[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+  .chips .amber[aria-pressed="true"]{background:var(--amber);border-color:var(--amber)}
+  .chips .red[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+  .chips button:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+  .count{margin:4px 0 0;font-size:14px;color:var(--muted)}
+
+  .cases{display:grid;gap:20px}
+  .case{border:1px solid var(--line-2);border-radius:var(--r-card);padding:28px 32px;scroll-margin-top:76px}
+  .case-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:14px}
+  .verdict{color:#fff;font-size:14px;font-weight:600;padding:4px 14px;border-radius:var(--r-pill)}
+  .green .verdict{background:var(--green)}
+  .amber .verdict{background:var(--amber)}
+  .red .verdict{background:var(--red)}
+  .tags{font-size:14px;color:var(--muted)}
+  .case h2{margin:0 0 10px;font-size:24px;line-height:1.25;letter-spacing:-.018em}
+  .case p:not(.elsewhere),.case li{max-width:70ch}
+  .scenario{margin:0 0 12px;color:var(--muted)}
+  .answer{margin:0 0 14px;font-size:17px;font-weight:600;line-height:1.5}
+  summary{cursor:pointer;color:var(--teal-dark);font-weight:600;padding:10px 0}
+  details h3{margin:14px 0 6px;font-size:17px}
+  details p{margin:0 0 12px;color:var(--ink-2)}
+  details ul{margin:0 0 18px;padding-left:20px;color:var(--ink-2)}
+  details li{margin-bottom:8px}
+  .basis{border-top:1px solid var(--line);padding-top:14px}
+  .basis p{margin:0 0 6px;font-size:14px;color:var(--muted)}
+  .elsewhere{margin:12px 0 0;font-size:14.5px;color:var(--muted)}
+
+  .none{text-align:center;padding:48px 24px}
+  .about{margin-top:56px;padding:36px 32px;background:var(--grey-1);border-radius:var(--r-card)}
+  .about h2{margin:0 0 12px;font-size:24px;letter-spacing:-.018em}
+  .about p{margin:0 0 14px;max-width:70ch;color:var(--ink-2)}
+  .about .g{color:var(--green)} .about .a{color:var(--amber)} .about .r{color:var(--red)}
+  main .cta{
+    display:inline-block;margin-top:8px;background:var(--teal-dark);color:#fff;
+    font-weight:600;padding:13px 28px;border-radius:var(--r-pill);
+  }
+  @media (max-width:640px){
+    .case,.about{padding:22px 20px}
+    .case h2{font-size:21px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="Dental Compliance home"><img src="/images/logo.png" alt="" width="29" height="40"></a>
+    <div>
+      <p>Dental AI compliance screening, built by AI4This</p>
+    </div>
+    <nav class="site-nav">
+      <a href="/use-cases" aria-current="page">Use cases</a>
+      <a href="/blog">Blog</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/#demo">Screener</a>
+    </nav>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <h1>Can we use AI for that?</h1>
+    <p>Everyday ways dental practices want to use AI, each with a clear verdict, the reason, and what to do safely.</p>
+    <!-- APPROVAL NOTE: remove this line once Dr Vivian has approved the cards. -->
+    <p class="status">Sample cards, awaiting Dr Vivian’s approval</p>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="filters" hidden>
+      <fieldset>
+        <legend>Area</legend>
+        <div class="chips">
+          <button type="button" data-filter="category" data-value="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="category" data-value="reception" aria-pressed="false">Reception</button>
+          <button type="button" data-filter="category" data-value="clinical-notes" aria-pressed="false">Clinical notes</button>
+          <button type="button" data-filter="category" data-value="marketing" aria-pressed="false">Marketing</button>
+          <button type="button" data-filter="category" data-value="consent" aria-pressed="false">Consent</button>
+          <button type="button" data-filter="category" data-value="imaging" aria-pressed="false">X-rays and imaging</button>
+          <button type="button" data-filter="category" data-value="team-training" aria-pressed="false">Team training</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Verdict</legend>
+        <div class="chips">
+          <button type="button" data-filter="verdict" data-value="all" aria-pressed="true">All</button>
+          <button type="button" class="green" data-filter="verdict" data-value="green" aria-pressed="false">Green</button>
+          <button type="button" class="amber" data-filter="verdict" data-value="amber" aria-pressed="false">Amber</button>
+          <button type="button" class="red" data-filter="verdict" data-value="red" aria-pressed="false">Red</button>
+        </div>
+      </fieldset>
+      <!-- Shown by the script only when cards for more than one country exist. -->
+      <fieldset id="country-filter" hidden>
+        <legend>Country</legend>
+        <div class="chips">
+          <button type="button" data-filter="country" data-value="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="country" data-value="uk" aria-pressed="false">United Kingdom</button>
+        </div>
+      </fieldset>
+      <p class="count" role="status"></p>
+    </div>
+
+    <!-- CASES:START  To add a card, copy an <article> block and change its id,
+         data-category, data-verdict and data-country. See README. -->
+    <div class="cases">
+      <article class="case amber" id="ai-phone-agent-booking" data-category="reception" data-verdict="amber" data-country="uk">
+        <div class="case-top">
+          <span class="verdict">Amber: disclose required</span>
+          <span class="tags">Reception · United Kingdom</span>
+        </div>
+        <h2>Can an AI phone agent book our appointments?</h2>
+        <p class="scenario">A practice misses calls at lunchtime. It wants an AI voice agent to answer, take the caller’s name and reason for calling, and book a slot.</p>
+        <p class="answer">Yes, for booking only, once callers are told they are speaking to AI and the data protection work is done.</p>
+        <details>
+          <summary>Why, and what to do safely</summary>
+          <h3>Why</h3>
+          <p>The agent hears names, voices and health details, so patient data rules apply from the first call. Callers must not be left thinking they are talking to a person. If it starts judging how urgent a problem is, it has moved from booking into clinical triage.</p>
+          <h3>What to do safely</h3>
+          <ul>
+            <li>Open every call with a line such as “You are speaking to our AI booking assistant”, and offer a person instead.</li>
+            <li>Before any real calls, sign a data processing agreement that covers your own account, and complete a data protection impact assessment (DPIA).</li>
+            <li>Confirm where recordings are stored, who else handles them, how long they are kept, and that they are not used to train AI.</li>
+            <li>Limit it to booking. Pain, swelling, bleeding or injury goes to a trained person, with fixed NHS 111 and 999 wording out of hours.</li>
+          </ul>
+          <div class="basis">
+          <p>Rules 1, 2, 4, 7 and 10 of <a href="/#rules">our ten rules</a>. Legal basis: UK GDPR Articles 5, 6, 9, 13, 28, 35 and 44 to 49.</p>
+          <p>Read more: <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/examples-of-processing-likely-to-result-in-high-risk">ICO, when a DPIA is needed</a> · <a href="https://standards.gdc-uk.org/pages/principle4/principle4">GDC Standard 4.2, patient confidentiality</a></p>
+          <p>Checked 25 December 2026.</p>
+          </div>
+        </details>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+      </article>
+      <article class="case red" id="chatbot-emergency-advice" data-category="reception" data-verdict="red" data-country="uk">
+        <div class="case-top">
+          <span class="verdict">Red: prohibited</span>
+          <span class="tags">Reception · United Kingdom</span>
+        </div>
+        <h2>Can our website chatbot tell patients if their swelling is an emergency?</h2>
+        <p class="scenario">A practice wants its website chatbot to ask about pain and swelling, then tell the patient whether they need to be seen today or can wait.</p>
+        <p class="answer">No. Deciding how urgent a symptom is needs clinical judgement, and an ordinary chatbot is not authorised to do it.</p>
+        <details>
+          <summary>Why, and what to do safely</summary>
+          <h3>Why</h3>
+          <p>A wrong “you can wait” could lead to serious harm. Software that assesses symptoms may be a medical device, which needs its own evidence and registration. It could also delay someone’s care without a person being involved.</p>
+          <h3>What to do safely</h3>
+          <ul>
+            <li>Let the chatbot handle opening hours, directions and appointment requests only.</li>
+            <li>Show the same fixed urgent-care wording to everyone, written and approved by a clinician, with NHS 111 and 999 details.</li>
+            <li>Pass any mention of symptoms straight to a trained member of the team. The chatbot should not ask follow-up clinical questions.</li>
+            <li>If you want real AI triage, treat it as a separate clinical project with medical device and clinical safety advice first.</li>
+          </ul>
+          <div class="basis">
+          <p>Rules 5 and 8 of <a href="/#rules">our ten rules</a>. Legal basis: UK Medical Devices Regulations 2002; UK GDPR Articles 22A to 22D.</p>
+          <p>Read more: <a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1103566/Appendix_1_-_symptom_checkers.pdf">MHRA, symptom checkers</a> · <a href="https://www.gov.uk/government/publications/medical-devices-software-applications-apps">MHRA, software and apps as medical devices</a></p>
+          <p>Checked 25 December 2026.</p>
+          </div>
+        </details>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+      </article>
+      <article class="case amber" id="ai-scribe-in-surgery" data-category="clinical-notes" data-verdict="amber" data-country="uk">
+        <div class="case-top">
+          <span class="verdict">Amber: disclose required</span>
+          <span class="tags">Clinical notes · United Kingdom</span>
+        </div>
+        <h2>Can an AI scribe listen in and draft my clinical notes?</h2>
+        <p class="scenario">A dentist wants an AI scribe to record the appointment and draft the notes. The dentist would check and edit them before saving.</p>
+        <p class="answer">Yes, if patients are told first and can say no, the supplier contract is in place, and you check every note.</p>
+        <details>
+          <summary>Why, and what to do safely</summary>
+          <h3>Why</h3>
+          <p>The recording is health data. AI can also miss things, or write down an examination or a consent discussion that never happened. The MHRA says a tool that only transcribes or summarises for a clinician to review is not a medical device. One that suggests diagnoses or treatment can be.</p>
+          <h3>What to do safely</h3>
+          <ul>
+            <li>Tell patients before you record, update your privacy notice, and have an easy way to carry on without it.</li>
+            <li>Before using it with real patients, sign a data processing agreement for the practice’s account and complete a DPIA.</li>
+            <li>Read each note against what actually happened before you save it. The record is still yours.</li>
+            <li>Keep diagnosis and treatment suggestions switched off unless the supplier can show medical device evidence for them.</li>
+            <li>If you treat NHS patients, also check the NHS clinical safety and data security requirements.</li>
+          </ul>
+          <div class="basis">
+          <p>Rules 1, 2, 5, 7 and 10 of <a href="/#rules">our ten rules</a>. Legal basis: UK GDPR Articles 9, 13, 28 and 35; UK Medical Devices Regulations 2002.</p>
+          <p>Read more: <a href="https://www.gov.uk/government/publications/ambient-voice-technology-enabled-products/ambient-voice-technology-enabled-products">MHRA, ambient voice technology, July 2026</a> · <a href="https://www.england.nhs.uk/long-read/guidance-on-the-use-of-ai-enabled-ambient-scribing-products-in-health-and-care-settings/">NHS England, ambient scribing guidance</a></p>
+          <p>Checked 25 December 2026.</p>
+          </div>
+        </details>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+      </article>
+      <article class="case red" id="names-removed-personal-account" data-category="clinical-notes" data-verdict="red" data-country="uk">
+        <div class="case-top">
+          <span class="verdict">Red: prohibited</span>
+          <span class="tags">Clinical notes · United Kingdom</span>
+        </div>
+        <h2>If I take the name out, can I paste patient notes into my own AI account?</h2>
+        <p class="scenario">An associate wants help wording a referral letter. They delete the patient’s name, then paste the notes into their personal AI chatbot account.</p>
+        <p class="answer">No. Notes with the name removed are usually still patient data, and a personal account has no contract to protect them.</p>
+        <details>
+          <summary>Why, and what to do safely</summary>
+          <h3>Why</h3>
+          <p>A rare condition, an exact date or a small town can still point to one person. Personal AI plans are consumer products with no data processing agreement. Switching off AI training does not change that.</p>
+          <h3>What to do safely</h3>
+          <ul>
+            <li>Ask the AI for a blank referral letter template, with no patient details, and fill it in yourself inside your practice software.</li>
+            <li>To practise your wording, use a completely invented patient, not a real one with details changed.</li>
+            <li>For real patient information, use only a business account owned by the practice, with a data processing agreement, a DPIA and written approval.</li>
+            <li>If patient notes have already been pasted in, tell your data protection lead today. The practice may need to report it.</li>
+          </ul>
+          <div class="basis">
+          <p>Rules 1, 7 and 10 of <a href="/#rules">our ten rules</a>. Legal basis: UK GDPR Articles 4(5), 9, 28, 33 and 35; common law duty of confidentiality.</p>
+          <p>Read more: <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/pseudonymisation/">ICO, pseudonymisation</a> · <a href="https://standards.gdc-uk.org/pages/principle4/principle4">GDC Standard 4.2, patient confidentiality</a></p>
+          <p>Checked 25 December 2026.</p>
+          </div>
+        </details>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+      </article>
+      <article class="case green" id="ai-drafted-gum-health-article" data-category="marketing" data-verdict="green" data-country="uk">
+        <div class="case-top">
+          <span class="verdict">Green: permitted</span>
+          <span class="tags">Marketing · United Kingdom</span>
+        </div>
+        <h2>Can AI draft a gum health article for our website?</h2>
+        <p class="scenario">A practice asks an AI tool for a first draft of a general article about gum health. No patient details go in, and a dentist checks and edits it.</p>
+        <p class="answer">No issue identified as described, because it is general education, uses no patient data and a dentist checks it.</p>
+        <details>
+          <summary>Why, and what to do safely</summary>
+          <h3>Why</h3>
+          <p>The practice is responsible for everything it publishes, whoever or whatever wrote it. The risk here is accuracy: AI can state wrong facts and invent references with complete confidence.</p>
+          <h3>What to do safely</h3>
+          <ul>
+            <li>Keep patient stories, photos and case details out of the AI tool, even with names removed.</li>
+            <li>Have a named dentist check every clinical fact and open every reference before it goes live.</li>
+            <li>Take out guarantees, “best in town” claims and anything that sounds like personal advice.</li>
+            <li>Add a line saying it is general information and does not replace an examination.</li>
+          </ul>
+          <div class="basis">
+          <p>Rule 3 of <a href="/#rules">our ten rules</a>. Legal basis: CAP Code section 3 (misleading advertising) and section 12 (health).</p>
+          <p>Read more: <a href="https://standards.gdc-uk.org/pages/principle1/principle1">GDC Standard 1.3.3, accurate advertising</a> · <a href="https://gdc-uk.org/standards-guidance/standards-and-guidance/gdc-guidance-for-dental-professionals/guidance-on-advertising">GDC Guidance on advertising</a></p>
+          <p>Checked 25 December 2026.</p>
+          </div>
+        </details>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+      </article>
+      <article class="case red" id="ai-enhanced-before-and-after" data-category="marketing" data-verdict="red" data-country="uk">
+        <div class="case-top">
+          <span class="verdict">Red: prohibited</span>
+          <span class="tags">Marketing · United Kingdom</span>
+        </div>
+        <h2>Can we use AI to improve our before and after photos?</h2>
+        <p class="scenario">A practice wants AI to whiten the teeth and even out the gums in a patient’s “after” photo before posting it on Instagram.</p>
+        <p class="answer">No. The photo would show a result the treatment did not achieve, which misleads patients.</p>
+        <details>
+          <summary>Why, and what to do safely</summary>
+          <h3>Why</h3>
+          <p>An after photo is a claim about what you can do. The ASA expects proof that these photos are genuine and have not been manipulated. Adding “AI-enhanced” in the caption is unlikely to fix a misleading picture. The photo is also patient data.</p>
+          <h3>What to do safely</h3>
+          <ul>
+            <li>Use the real, unedited photos, taken with the same lighting and angle.</li>
+            <li>Keep signed and dated proof that they are genuine, and the patient’s written consent for that exact use.</li>
+            <li>Say that results vary, and do not suggest every patient will get the same outcome.</li>
+            <li>Keep real patient photos out of AI image tools.</li>
+          </ul>
+          <div class="basis">
+          <p>Rules 1, 2 and 3 of <a href="/#rules">our ten rules</a>. Legal basis: CAP Code sections 3 and 12; UK GDPR Article 9.</p>
+          <p>Read more: <a href="https://www.asa.org.uk/advice-online/before-and-after-photos.html">ASA, before and after photos</a> · <a href="https://www.asa.org.uk/advice-online/use-of-generative-artificial-intelligence-ai.html">ASA, use of generative AI</a> · <a href="https://standards.gdc-uk.org/pages/principle1/principle1">GDC Standard 1.3.3, accurate advertising</a></p>
+          <p>Checked 25 December 2026.</p>
+          </div>
+        </details>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+      </article>
+      <article class="case amber" id="ai-clone-explainer-video" data-category="marketing" data-verdict="amber" data-country="uk">
+        <div class="case-top">
+          <span class="verdict">Amber: disclose required</span>
+          <span class="tags">Marketing · United Kingdom</span>
+        </div>
+        <h2>Can my AI clone explain dental implants on our website?</h2>
+        <p class="scenario">A dentist has an AI version of their own face and voice made. It will give a general explanation of dental implants on the practice’s public website.</p>
+        <p class="answer">Yes, for general education, if viewers can clearly see it is AI and the dentist has agreed in writing to how their likeness is used.</p>
+        <details>
+          <summary>Why, and what to do safely</summary>
+          <h3>Why</h3>
+          <p>Viewers may believe a real dentist is speaking to them. The dentist’s face and voice are personal data. Because a public website can be watched in the EU, the EU’s AI labelling rules may apply too.</p>
+          <h3>What to do safely</h3>
+          <ul>
+            <li>Open with a clear AI disclosure for at least three seconds, and keep an “AI-generated” label on screen throughout.</li>
+            <li>Show the dentist’s name and GDC number, and have the dentist approve the final script and video.</li>
+            <li>Get written consent covering where the clone is used, for how long, paid adverts, and how to withdraw it.</li>
+            <li>Ask the video supplier to confirm its files carry a machine-readable AI marking.</li>
+            <li>Keep it general: no guarantees, no diagnosis, and a reminder that it does not replace an examination.</li>
+          </ul>
+          <div class="basis">
+          <p>Rules 1, 2 and 3 of <a href="/#rules">our ten rules</a>. Legal basis: UK GDPR Articles 5, 6 and 13; EU AI Act Article 50 where the video is used in the EU.</p>
+          <p>The three-second opening card and constant label are our recommended standard. They go further than the wording of UK law.</p>
+          <p>Read more: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AC_202606005">European Commission guidelines on Article 50</a> · <a href="https://gdc-uk.org/standards-guidance/standards-and-guidance/gdc-guidance-for-dental-professionals/guidance-on-advertising">GDC Guidance on advertising</a></p>
+          <p>Checked 25 December 2026.</p>
+          </div>
+        </details>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+      </article>
+      <article class="case red" id="ai-video-replaces-consent" data-category="consent" data-verdict="red" data-country="uk">
+        <div class="case-top">
+          <span class="verdict">Red: prohibited</span>
+          <span class="tags">Consent · United Kingdom</span>
+        </div>
+        <h2>Can an AI video replace the consent conversation?</h2>
+        <p class="scenario">A practice plans to send patients an AI video about their extraction. They tick “I agree”, and the dentist goes straight to treatment without discussing it.</p>
+        <p class="answer">No. A video can help a patient prepare, but it cannot take the place of a conversation about their own treatment.</p>
+        <details>
+          <summary>Why, and what to do safely</summary>
+          <h3>Why</h3>
+          <p>Valid consent depends on this patient understanding their options, risks, benefits and costs, and being able to ask questions. A video cannot know their history or check what they understood. A tick shows they clicked, not that they agreed with understanding.</p>
+          <h3>What to do safely</h3>
+          <ul>
+            <li>Send the video before the visit as general preparation, clearly labelled as AI-generated.</li>
+            <li>Then have the treating dentist discuss this patient’s options, risks, benefits, costs and the choice of no treatment.</li>
+            <li>Ask the patient to explain it back in their own words, and answer their questions.</li>
+            <li>Record the discussion in the notes, not just the tick or signature, and check again on the day.</li>
+          </ul>
+          <div class="basis">
+          <p>Rules 2, 7 and 9 of <a href="/#rules">our ten rules</a>. Legal basis: GDC Standards for the Dental Team, Principle 3; UK GDPR Articles 5 and 13.</p>
+          <p>Read more: <a href="https://standards.gdc-uk.org/pages/principle3/principle3">GDC Standards 3.1 to 3.3, valid consent</a></p>
+          <p>Checked 25 December 2026.</p>
+          </div>
+        </details>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+      </article>
+      <article class="case amber" id="ai-decay-detection-on-xrays" data-category="imaging" data-verdict="amber" data-country="uk">
+        <div class="case-top">
+          <span class="verdict">Amber: seek specialist advice</span>
+          <span class="tags">X-rays and imaging · United Kingdom</span>
+        </div>
+        <h2>Can we use AI to highlight decay on X-rays?</h2>
+        <p class="scenario">A supplier offers software that marks possible decay on X-rays. The dentist would look at the image as well and make the final decision.</p>
+        <p class="answer">Possibly, but not until the supplier proves it is a registered medical device for this exact use.</p>
+        <details>
+          <summary>Why, and what to do safely</summary>
+          <h3>Why</h3>
+          <p>Software that reads X-rays to help diagnose is likely to be a medical device. Having a dentist check the result does not remove that. Sales claims such as “99% accurate” are not evidence.</p>
+          <h3>What to do safely</h3>
+          <ul>
+            <li>Ask for the UKCA or CE certificate, the MHRA registration and the intended purpose in writing. Check that it covers dental X-rays and your type of patient.</li>
+            <li>Ask for independent clinical studies behind any accuracy claim, including what the software misses.</li>
+            <li>Before any real X-rays are uploaded, have a data processing agreement and a completed DPIA, and know where images are stored.</li>
+            <li>Look at the X-ray yourself first, then the AI result. Record your own findings, and tell patients AI is used.</li>
+            <li>Get medical device advice if any of that evidence is missing or unclear.</li>
+          </ul>
+          <div class="basis">
+          <p>Rules 4, 5, 7 and 9 of <a href="/#rules">our ten rules</a>. Legal basis: UK Medical Devices Regulations 2002; UK GDPR Articles 9, 28 and 35.</p>
+          <p>Read more: <a href="https://www.gov.uk/government/publications/medical-devices-software-applications-apps">MHRA, software and apps as medical devices</a></p>
+          <p>Checked 25 December 2026.</p>
+          </div>
+        </details>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+      </article>
+      <article class="case green" id="ai-role-play-invented-patients" data-category="team-training" data-verdict="green" data-country="uk">
+        <div class="case-top">
+          <span class="verdict">Green: permitted</span>
+          <span class="tags">Team training · United Kingdom</span>
+        </div>
+        <h2>Can the team practise difficult conversations with AI?</h2>
+        <p class="scenario">A practice manager sets up role-play where AI pretends to be an unhappy patient, so reception can practise. Every patient and complaint is invented.</p>
+        <p class="answer">No issue identified as described, because every patient is invented and the practice is only using it for training.</p>
+        <details>
+          <summary>Why, and what to do safely</summary>
+          <h3>Why</h3>
+          <p>With no real patient involved, most of the patient data risk falls away. It comes back the moment someone bases a role-play on a real complaint, even with the name changed.</p>
+          <h3>What to do safely</h3>
+          <ul>
+            <li>Invent the patient from scratch. Do not start from a real complaint and change the details.</li>
+            <li>Use a practice account, and keep staff names and performance comments out of it.</li>
+            <li>Have a senior person check the AI’s suggestions against your own complaints policy before anyone copies them.</li>
+            <li>Use it for learning only, not to score staff or make decisions about them.</li>
+          </ul>
+          <div class="basis">
+          <p>Rules 1, 7 and 10 of <a href="/#rules">our ten rules</a>. Legal basis: UK GDPR Articles 4(1), 5 and 28.</p>
+          <p>Read more: <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/pseudonymisation/">ICO, pseudonymisation</a></p>
+          <p>Checked 25 December 2026.</p>
+          </div>
+        </details>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="/#demo">Screen it in the Dental Compliance web app</a></p>
+      </article>
+    </div>
+    <!-- CASES:END -->
+
+    <div class="none" hidden>
+      <p>No card matches that yet.</p>
+      <a class="cta" href="/#demo">Screen your own scenario</a>
+    </div>
+
+    <section class="about">
+      <h2>How to read these cards</h2>
+      <p>The scenarios are invented to illustrate common questions. They were drafted and screened with AI help. No real patient, practice or supplier is described.</p>
+      <p><b class="g">Green</b> means no issue was identified as described. <b class="a">Amber</b> means steps or specialist advice are needed first. <b class="r">Red</b> means not as described: it needs a redesign.</p>
+      <p>Your own set-up may change the answer. The full wording is in our <a href="/terms#verdicts">verdict key</a>.</p>
+      <a class="cta" href="/#demo">Screen your own scenario</a>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    Built by a <b>GDC-registered dentist</b> and AI systems architect.
+    <div class="disc">
+      Screening tool, not legal advice. <a href="/terms">Full terms and disclaimer</a> · Built by AI4This
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var chosen = { category: 'all', verdict: 'all', country: 'all' };
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.case'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var panel = document.querySelector('.filters');
+  var count = document.querySelector('.count');
+  var none = document.querySelector('.none');
+
+  function apply() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = Object.keys(chosen).every(function (key) {
+        return chosen[key] === 'all' || card.dataset[key] === chosen[key];
+      });
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(chosen[b.dataset.filter] === b.dataset.value));
+    });
+    count.textContent = shown + (shown === 1 ? ' card' : ' cards');
+    none.hidden = shown > 0;
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      chosen[b.dataset.filter] = b.dataset.value;
+      apply();
+    });
+  });
+
+  // A link such as /use-cases#ai-scribe-in-surgery opens that card.
+  function openLinked() {
+    var id = location.hash.slice(1);
+    var card = id && cards.filter(function (c) { return c.id === id; })[0];
+    if (!card) return;
+    chosen = { category: 'all', verdict: 'all', country: 'all' };
+    apply();
+    card.querySelector('details').open = true;
+    card.scrollIntoView();
+  }
+
+  var countries = {};
+  cards.forEach(function (c) { countries[c.dataset.country] = true; });
+  document.getElementById('country-filter').hidden = Object.keys(countries).length < 2;
+
+  panel.hidden = false;
+  apply();
+  openLinked();
+  window.addEventListener('hashchange', openLinked);
+})();
+</script>
+
+</body>
+</html>

@@ -9,6 +9,7 @@ Source for **dentalcompliance.app**. Static site, no build step, deployed via Ne
 |---|---|
 | `index.html` | Homepage. Contains the Pickaxe screener embed. |
 | `pricing.html` | Plans and free trial. Served at `/pricing`. Prices must match the Pickaxe access groups. |
+| `use-cases.html` | Library of dental AI use cases with verdicts. Served at `/use-cases`. |
 | `terms.html` | Terms, disclaimer, privacy policy, verdict key. Served at `/terms`. |
 | `blog/index.html` | Blog listing. Served at `/blog`. |
 | `blog/<slug>.html` | An individual post. Served at `/blog/<slug>`. |
@@ -23,6 +24,18 @@ Source for **dentalcompliance.app**. Static site, no build step, deployed via Ne
 4. Add the same card to the blog section of `index.html` (keep it to the newest three).
 5. Add the post URL to `sitemap.xml`.
 6. Commit and push. Netlify deploys in about thirty seconds.
+
+## Adding a use case card
+
+1. In `use-cases.html`, copy an `<article class="case ...">` block between the
+   `CASES:START` / `CASES:END` markers.
+2. Give it a new `id`, and set `data-category`, `data-verdict` (`green`, `amber` or `red`)
+   and `data-country`. The verdict colour is also a class on the `<article>`.
+3. Update the checked date and the country named in the last line of the card.
+4. For a new category or country, add a matching filter button. The country filter
+   appears by itself once cards for two countries exist.
+
+Every card is approved by Dr Vivian before it goes live. Sponsors never affect a verdict.
 
 ## Cross-posting with Dental Amplify
 
