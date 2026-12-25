@@ -582,6 +582,7 @@
   // is React-controlled, so its value needs the native setter and an input
   // event. Anything the visitor has typed is left alone.
   var filled = '';
+  var waiting;
   function fill(text) {
     var ta = document.querySelector('#deployment-578811f3-bff2-4778-8bf0-e2786066e08f textarea');
     if (!ta) return false;
@@ -595,11 +596,14 @@
     link.addEventListener('click', function () {
       var scenario = link.closest('.case').querySelector('.scenario').textContent;
       var text = 'I practise in [your country]. My scenario: ' + scenario;
+      // The widget can take ten seconds or more to load, so keep trying for
+      // a minute. A later click replaces an earlier one.
+      clearInterval(waiting);
+      if (fill(text)) return;
       var tries = 0;
-      (function attempt() {
-        if (fill(text) || ++tries > 20) return;
-        setTimeout(attempt, 150);
-      })();
+      waiting = setInterval(function () {
+        if (fill(text) || ++tries > 240) clearInterval(waiting);
+      }, 250);
     });
   });
 
