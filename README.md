@@ -12,6 +12,10 @@ Source for **dentalcompliance.app**. Static site, no build step, deployed via Ne
 | `use-cases.html` | Library of dental AI use cases with verdicts. Served at `/use-cases`. |
 | `terms.html` | Terms, disclaimer, verdict key. Served at `/terms`. |
 | `privacy.html` | Privacy policy. Served at `/privacy`. Update it if the screener's AI model, platform or plan changes. |
+| `newsletter.html` | Page to share for the free weekly email. Served at `/newsletter`. |
+| `newsletter-confirm.html` | Where the confirmation link lands. Not indexed. |
+| `newsletter.css`, `newsletter.js` | The sign-up box, shared by the homepage, use cases, blog and `/newsletter`. |
+| `netlify/` | Two functions that run sign-up through Resend. |
 | `blog/index.html` | Blog listing. Served at `/blog`. |
 | `blog/<slug>.html` | An individual post. Served at `/blog/<slug>`. |
 | `blog/POST-TEMPLATE.html` | Scaffolding for new posts. Not linked, not indexed. |
@@ -37,6 +41,19 @@ Source for **dentalcompliance.app**. Static site, no build step, deployed via Ne
    appears by itself once cards for two countries exist.
 
 Every card is approved by Dr Vivian before it goes live. Sponsors never affect a verdict.
+
+## Weekly email
+
+Free, three ready-made scenarios a week. Paid plans screen the reader's own material.
+
+- Sign-up is confirmed by email: `/api/newsletter/subscribe` sends a link, and only
+  `/api/newsletter/confirm` adds the person to the list.
+- Netlify needs `RESEND_API_KEY` (full access), `RESEND_SEGMENT_ID` and `RESEND_TOPIC_ID`.
+  Until all three are set, the box says sign-up did not work.
+- Send each issue to that segment **with the topic set**, so that unsubscribing from this
+  email does not affect other Dental Amplify emails.
+- Dr Vivian approves every issue before it is sent.
+- The sign-up wording is what people consent to. Change it together with `/privacy#newsletter`.
 
 ## Cross-posting with Dental Amplify
 

@@ -1,0 +1,27 @@
+/* Sign-up box for the weekly scenario email. Used on several pages. */
+.signup{
+  background:#e6f6f6;color:#1d1d1f;border-radius:18px;padding:32px;text-align:left;
+}
+.signup h2{margin:0 0 8px;font-size:26px;line-height:1.2;letter-spacing:-.02em}
+.signup p{margin:0 0 16px;max-width:62ch;color:#424245}
+.signup form{margin:0}
+.signup [hidden]{display:none !important}
+.signup label{display:block;margin-bottom:6px;font-size:15px;font-weight:600}
+.signup .row{display:flex;flex-wrap:wrap;gap:10px}
+.signup input[type=email]{
+  flex:1 1 240px;min-width:0;min-height:48px;padding:10px 16px;font:inherit;font-size:16px;
+  color:#1d1d1f;background:#fff;border:1px solid #76767b;border-radius:12px;
+}
+.signup button{
+  min-height:48px;padding:10px 26px;font:inherit;font-weight:600;cursor:pointer;
+  color:#fff;background:#0b7575;border:0;border-radius:980px;
+}
+.signup button:hover{background:#095f5f}
+.signup button:disabled{opacity:.6;cursor:default}
+.signup input:focus-visible,.signup button:focus-visible{outline:2px solid #0b7575;outline-offset:3px}
+.signup .small{margin:14px 0 0;font-size:14px;line-height:1.55}
+.signup a{color:#0a6b6b;text-decoration:underline}
+.signup .status{margin:14px 0 0;font-weight:600;color:#1d1d1f}
+.signup .status:empty{display:none}
+.signup .trap{position:absolute;left:-9999px}
+@media (max-width:640px){.signup{padding:24px 20px}.signup button{flex:1 1 100%}}

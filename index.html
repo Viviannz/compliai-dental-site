@@ -6,6 +6,7 @@
 <title>CompliAI Dental | AI Compliance Screening for Dentistry</title>
 <meta name="description" content="A dental-specific AI compliance screener. Ten regulatory rules across data protection, AI transparency, professional standards and medical device risk. Built for dentistry, wherever you practise." />
 <meta name="theme-color" content="#ffffff" />
+<link rel="stylesheet" href="/newsletter.css">
 <style>
   :root{
     /* Surfaces */
@@ -375,6 +376,27 @@
 </section>
 
 
+<!-- WEEKLY EMAIL -->
+<section>
+  <div class="wrap">
+    <section class="signup" id="weekly">
+      <h2>Get three scenarios a week, free</h2>
+      <p>Three everyday dental AI situations, each with a green, amber or red verdict and what to do safely. One email a week.</p>
+      <form data-signup>
+        <label for="signup-email">Your email address</label>
+        <div class="row">
+          <input type="email" id="signup-email" name="email" autocomplete="email" maxlength="254" required>
+          <button type="submit">Send me the scenarios</button>
+        </div>
+        <div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="status" role="status"></p>
+        <p class="small">By signing up, you agree to get this weekly email from Dental Amplify. It also mentions our paid plans. You can unsubscribe from any email. <a href="/privacy#newsletter">How we use your email</a></p>
+        <noscript><p class="small">This form needs JavaScript. You can email support@dentalamplify.com to join instead.</p></noscript>
+      </form>
+    </section>
+  </div>
+</section>
+
 <!-- BLOG -->
 <section class="band" id="blog">
   <div class="wrap">
@@ -412,6 +434,7 @@
   </div>
 </footer>
 
+<script src="/newsletter.js" defer></script>
 <!-- Pickaxe embed loader (must stay for the screener to render).
      Note: app.pickaxe.co/embed/.../inline.js does not resolve; use this loader. -->
 <script src="https://studio.pickaxe.co/api/embed/bundle.js" defer></script>

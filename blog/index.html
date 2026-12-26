@@ -7,6 +7,7 @@
 <meta name="description" content="Working notes on dental AI compliance: data protection, AI transparency, professional standards and medical device rules, for dentists wherever they practise." />
 <meta name="theme-color" content="#ffffff" />
 <link rel="canonical" href="https://dentalcompliance.app/blog" />
+<link rel="stylesheet" href="/newsletter.css">
 <style>
   :root{
     --white:#ffffff; --grey-1:#f5f5f7; --grey-2:#fafafa;
@@ -126,6 +127,24 @@
   </div>
 </main>
 
+<div class="wrap" style="padding-bottom:72px">
+  <section class="signup" id="weekly">
+    <h2>Get three scenarios a week, free</h2>
+    <p>Three everyday dental AI situations, each with a green, amber or red verdict and what to do safely. One email a week.</p>
+    <form data-signup>
+      <label for="signup-email">Your email address</label>
+      <div class="row">
+        <input type="email" id="signup-email" name="email" autocomplete="email" maxlength="254" required>
+        <button type="submit">Send me the scenarios</button>
+      </div>
+      <div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="status" role="status"></p>
+      <p class="small">By signing up, you agree to get this weekly email from Dental Amplify. It also mentions our paid plans. You can unsubscribe from any email. <a href="/privacy#newsletter">How we use your email</a></p>
+      <noscript><p class="small">This form needs JavaScript. You can email support@dentalamplify.com to join instead.</p></noscript>
+    </form>
+  </section>
+</div>
+
 <footer class="site-footer">
   <div class="wrap">
     Built by a <b>GDC-registered dentist</b> and AI systems architect.
@@ -135,5 +154,6 @@
   </div>
 </footer>
 
+<script src="/newsletter.js" defer></script>
 </body>
 </html>
