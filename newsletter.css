@@ -4,6 +4,7 @@
 }
 .signup h2{margin:0 0 8px;font-size:26px;line-height:1.2;letter-spacing:-.02em}
 .signup p{margin:0 0 16px;max-width:62ch;color:#424245}
+.signup .from{font-size:15px}
 .signup form{margin:0}
 .signup [hidden]{display:none !important}
 .signup label{display:block;margin-bottom:6px;font-size:15px;font-weight:600}
