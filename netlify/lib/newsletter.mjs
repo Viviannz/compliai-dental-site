@@ -6,7 +6,7 @@
 //   RESEND_TOPIC_ID    the topic readers unsubscribe from
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
-export const FROM = 'Dental Compliance <support@dentalamplify.com>';
+export const FROM = 'Dental Compliance by Dental Amplify <support@dentalamplify.com>';
 export const REPLY_TO = 'support@dentalamplify.com';
 const LINK_LIFETIME_HOURS = 72;
 

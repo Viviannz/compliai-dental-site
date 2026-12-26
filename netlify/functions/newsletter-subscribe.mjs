@@ -30,7 +30,7 @@ export default async (req) => {
     to: [email],
     reply_to: REPLY_TO,
     subject: 'Confirm your free weekly compliance scenarios',
-    text: `Please confirm that you want the free weekly dental AI compliance scenarios.
+    text: `Please confirm that you want the free weekly dental AI compliance scenarios from Dental Amplify.
 
 Confirm here: ${link}
 
@@ -44,7 +44,7 @@ support@dentalamplify.com`,
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:520px;background-color:#ffffff;"><tr>
 <td style="padding:36px 32px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#1d1d1f;">
 <h1 style="margin:0 0 14px;font-size:24px;line-height:1.25;">One click to confirm</h1>
-<p style="margin:0 0 24px;">Please confirm that you want three dental AI compliance scenarios by email each week, free.</p>
+<p style="margin:0 0 24px;">Please confirm that you want three dental AI compliance scenarios by email each week, free, from <b>Dental Amplify</b>.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#0b7575" style="background-color:#0b7575;border-radius:24px;">
 <a href="${link}" style="display:inline-block;padding:13px 28px;color:#ffffff;font-weight:600;text-decoration:none;">Yes, sign me up</a></td></tr></table>
 <p style="margin:24px 0 0;font-size:14px;color:#6e6e73;">The link works for three days. If you did not ask for this, ignore this email and you will not be added.</p>
