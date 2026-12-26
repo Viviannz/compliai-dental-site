@@ -7,6 +7,7 @@
 <meta name="description" content="Everyday ways dental practices want to use AI, each with a green, amber or red compliance verdict, the reason, and what to do safely. UK examples." />
 <meta name="theme-color" content="#ffffff" />
 <link rel="canonical" href="https://dentalcompliance.app/use-cases" />
+<link rel="stylesheet" href="/newsletter.css">
 <style>  :root{
     --white:#ffffff; --grey-1:#f5f5f7; --grey-2:#fafafa;
     --ink:#1d1d1f; --ink-2:#424245; --muted:#6e6e73; --muted-2:#86868b;
@@ -126,6 +127,7 @@
   .screener-card .pickaxe-embed > div{max-width:100% !important;width:100% !important}
   .screener .screener-note{margin-top:16px;font-size:14px;color:var(--muted)}
 
+  .signup{margin-top:40px;scroll-margin-top:84px}
   .none{text-align:center;padding:48px 24px}
   .about{margin-top:56px;padding:36px 32px;background:var(--grey-1);border-radius:var(--r-card)}
   .about h2{margin:0 0 12px;font-size:24px;letter-spacing:-.018em}
@@ -179,6 +181,7 @@
           <button type="button" data-filter="category" data-value="consent" aria-pressed="false">Consent</button>
           <button type="button" data-filter="category" data-value="imaging" aria-pressed="false">X-rays and imaging</button>
           <button type="button" data-filter="category" data-value="team-training" aria-pressed="false">Team training</button>
+          <button type="button" data-filter="category" data-value="recruitment" aria-pressed="false">Recruitment</button>
         </div>
       </fieldset>
       <fieldset>
@@ -492,6 +495,91 @@
         <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="#demo" data-try>Screen it in the Dental Compliance web app</a></p>
         <a class="try" href="#demo" data-try>Test your own version</a>
       </article>
+      <article class="case red" id="ai-reply-to-bad-review" data-category="marketing" data-verdict="red" data-country="uk">
+        <div class="case-top">
+          <span class="verdict">Red: prohibited</span>
+          <span class="tags">Marketing · United Kingdom</span>
+        </div>
+        <h2>Can I use AI to answer a bad review about me?</h2>
+        <p class="scenario">An associate gets a one-star review about a crown. They want AI to read the patient’s record and write a public reply that puts the facts straight.</p>
+        <p class="answer">Not with the patient’s record. A public reply must not reveal anything from it, or even confirm that the reviewer is a patient.</p>
+        <details>
+          <summary>Why, and what to do safely</summary>
+          <h3>Why</h3>
+          <p>You owe confidentiality even when a review is unfair or wrong, and even if the patient shared the details first. The GDC says you must not post information or comments about patients on social media. Putting the record into an AI tool adds a second data protection problem.</p>
+          <h3>What to do safely</h3>
+          <ul>
+            <li>Use AI only to draft one general reply, with no review text or patient details in the prompt.</li>
+            <li>Keep it neutral, for example: “We take all feedback seriously. Please contact our practice manager so we can help.”</li>
+            <li>Speak to the practice before you reply, and agree who checks and posts it. Do not let AI post by itself.</li>
+            <li>If you can tell who it is, deal with it privately through your complaints procedure. Ask your indemnity provider before replying to a serious allegation.</li>
+          </ul>
+          <div class="basis">
+          <p>Rules 1, 3 and 7 of <a href="/#rules">our ten rules</a>. Legal basis: UK GDPR Articles 5, 6 and 9; common law duty of confidentiality.</p>
+          <p>Read more: <a href="https://standards.gdc-uk.org/pages/principle4/principle4">GDC Standard 4.2, patient confidentiality</a> · <a href="https://www.gdc-uk.org/docs/default-source/guidance-documents/guidance-on-using-social-media">GDC Guidance on using social media</a></p>
+          <p>Checked 26 December 2026.</p>
+          </div>
+        </details>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="#demo" data-try>Screen it in the Dental Compliance web app</a></p>
+        <a class="try" href="#demo" data-try>Test your own version</a>
+      </article>
+      <article class="case amber" id="ai-missed-appointment-score" data-category="reception" data-verdict="amber" data-country="uk">
+        <div class="case-top">
+          <span class="verdict">Amber: seek specialist advice</span>
+          <span class="tags">Reception · United Kingdom</span>
+        </div>
+        <h2>Can AI predict which patients will miss their appointment?</h2>
+        <p class="scenario">A practice wants software to score how likely each patient is to miss a visit. High scorers would get extra reminders. The practice also wonders about refusing them popular slots.</p>
+        <p class="answer">Extra reminders may be fine once the data protection work is done. Do not let the score decide who gets an appointment.</p>
+        <details>
+          <summary>Why, and what to do safely</summary>
+          <h3>Why</h3>
+          <p>Scoring people from their dental history is profiling, and that history can reveal health information. A reminder has little effect on anyone. Refusing or delaying care can have a serious one, and the law limits decisions like that when no person is meaningfully involved. A score can also count against disabled patients, who may miss visits for reasons linked to their disability.</p>
+          <h3>What to do safely</h3>
+          <ul>
+            <li>Use the score for reminders and support only. A person makes any decision about access to appointments.</li>
+            <li>Before using real patient data, complete a data protection impact assessment (DPIA) and sign a data processing agreement with the supplier.</li>
+            <li>Tell patients in your privacy notice that you do this, and how to question it.</li>
+            <li>Ask the supplier what the score is based on, and check whether any group is flagged more often than others.</li>
+            <li>Ask your data protection adviser to confirm your lawful basis before you start.</li>
+          </ul>
+          <div class="basis">
+          <p>Rules 1, 7, 8 and 10 of <a href="/#rules">our ten rules</a>. Legal basis: UK GDPR Articles 5, 6, 9, 13, 22A to 22D, 28 and 35; Equality Act 2010.</p>
+          <p>Read more: <a href="https://ico.org.uk/about-the-ico/what-we-do/legislation-we-cover/data-use-and-access-act-2025/the-data-use-and-access-act-2025-duaa-summary-of-the-changes/data-protection/">ICO, automated decisions under the 2025 Act</a> · <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/examples-of-processing-likely-to-result-in-high-risk">ICO, when a DPIA is needed</a></p>
+          <p>Checked 26 December 2026.</p>
+          </div>
+        </details>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="#demo" data-try>Screen it in the Dental Compliance web app</a></p>
+        <a class="try" href="#demo" data-try>Test your own version</a>
+      </article>
+      <article class="case green" id="ai-drafted-job-advert" data-category="recruitment" data-verdict="green" data-country="uk">
+        <div class="case-top">
+          <span class="verdict">Green: permitted</span>
+          <span class="tags">Recruitment · United Kingdom</span>
+        </div>
+        <h2>Can AI write our dental nurse job advert?</h2>
+        <p class="scenario">A practice manager asks an AI tool to draft an advert for a dental nurse. Only the role, hours, pay and location go in. The manager checks it before posting.</p>
+        <p class="answer">No issue identified as described, because no personal data goes in and a person checks the wording.</p>
+        <details>
+          <summary>Why, and what to do safely</summary>
+          <h3>Why</h3>
+          <p>The practice is responsible for the advert, whoever or whatever wrote it. The main risk is wording that puts off or excludes people because of age, sex, disability or another protected characteristic. AI can pick up phrases like that from old adverts.</p>
+          <h3>What to do safely</h3>
+          <ul>
+            <li>Take out phrases such as “recent graduate” or “highly experienced” unless the job truly needs them.</li>
+            <li>Check the hours, pay and registration requirements yourself. AI can invent details that sound right.</li>
+            <li>Do not paste in CVs, or notes about current or former staff.</li>
+            <li>Treat using AI to sort or score applicants as a separate question. It needs its own check first.</li>
+          </ul>
+          <div class="basis">
+          <p>Rules 1 and 7 of <a href="/#rules">our ten rules</a>. Legal basis: Equality Act 2010.</p>
+          <p>Read more: <a href="https://www.acas.org.uk/hiring-someone/how-to-advertise-a-job">Acas, advertising a job</a> · <a href="https://www.gov.uk/employer-preventing-discrimination/recruitment">GOV.UK, preventing discrimination in recruitment</a></p>
+          <p>Checked 26 December 2026.</p>
+          </div>
+        </details>
+        <p class="elsewhere">This verdict is for the UK. Practising somewhere else? <a href="#demo" data-try>Screen it in the Dental Compliance web app</a></p>
+        <a class="try" href="#demo" data-try>Test your own version</a>
+      </article>
     </div>
     <!-- CASES:END -->
 
@@ -499,6 +587,23 @@
       <p>No card matches that yet.</p>
       <a class="cta" href="#demo">Test your own scenario</a>
     </div>
+
+    <section class="signup" id="weekly">
+      <h2>Get three scenarios a week, free</h2>
+      <p>Three everyday dental AI situations, each with a green, amber or red verdict and what to do safely. One email a week.</p>
+      <p class="from"><b>By Dental Amplify.</b> Every issue is reviewed by Dr Vivian Onu-Nzegbulem, GDC-registered dentist.</p>
+      <form data-signup>
+        <label for="signup-email">Your email address</label>
+        <div class="row">
+          <input type="email" id="signup-email" name="email" autocomplete="email" maxlength="254" required>
+          <button type="submit">Send me the scenarios</button>
+        </div>
+        <div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="status" role="status"></p>
+        <p class="small">By signing up, you agree to get this weekly email from Dental Amplify. It also mentions our paid plans. You can unsubscribe from any email. <a href="/privacy#newsletter">How we use your email</a></p>
+        <noscript><p class="small">This form needs JavaScript. You can email support@dentalamplify.com to join instead.</p></noscript>
+      </form>
+    </section>
 
     <section class="screener" id="demo">
       <h2>Test your own scenario</h2>
@@ -530,6 +635,7 @@
   </div>
 </footer>
 
+<script src="/newsletter.js" defer></script>
 <!-- Pickaxe embed loader (must stay for the screener to render). -->
 <script src="https://studio.pickaxe.co/api/embed/bundle.js" defer></script>
 

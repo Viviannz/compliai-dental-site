@@ -12,3 +12,10 @@
   for = "/blog/POST-TEMPLATE.html"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# The whole repo is published, so keep the function source from being served.
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404"
+  status = 404
+  force = true

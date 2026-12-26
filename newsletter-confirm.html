@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Confirm your sign-up | Dental Compliance</title>
+<meta name="description" content="Confirm your weekly email sign-up." />
+<meta name="theme-color" content="#ffffff" />
+<meta name="robots" content="noindex" />
+<link rel="stylesheet" href="/newsletter.css">
+<style>
+  :root{
+    --white:#ffffff; --grey-1:#f5f5f7; --grey-2:#fafafa;
+    --ink:#1d1d1f; --ink-2:#424245; --muted:#6e6e73; --muted-2:#86868b;
+    --line:#e8e8ed; --line-2:#d2d2d7;
+    --teal:#0f9e9e; --teal-dark:#0c8585; --teal-tint:#e6f6f6;
+    --green:#1a7f4b; --amber:#8f5a00; --red:#c0392b;
+    --r-card:18px; --r-pill:980px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--white);line-height:1.6;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .site-header{
+    position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-header .wrap{display:flex;align-items:center;gap:13px;height:60px}
+  .mark{display:flex;flex:none}
+  .mark img{display:block}
+  .site-header p{margin:0;font-size:12px;color:var(--muted-2);line-height:1.4}
+  .site-nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+  .site-nav a{font-size:14px;font-weight:500;color:var(--ink-2)}
+  .site-nav a:hover{color:var(--teal);text-decoration:none}
+
+  .doc-head{padding:72px 0 48px;text-align:center;border-bottom:1px solid var(--line)}
+  .doc-head h1{font-size:48px;line-height:1.08;margin:0 0 16px;font-weight:700;letter-spacing:-.026em}
+  .doc-head p{font-size:18px;color:var(--muted);margin:0 auto;max-width:600px}
+
+  .site-footer{
+    background:var(--white);border-top:1px solid var(--line);
+    color:var(--muted);padding:44px 0;text-align:center;font-size:14px;
+  }
+  .site-footer b{color:var(--ink);font-weight:600}
+  .site-footer .disc{margin:16px auto 0;font-size:12px;color:var(--muted-2);line-height:1.7;max-width:660px}
+
+  @media (max-width:640px){
+    .doc-head{padding:52px 0 36px}
+    .doc-head h1{font-size:33px}
+    .site-header p{display:none}
+    .site-nav{gap:16px}
+  }
+
+  .doc-head{border-bottom:0;padding-bottom:88px}
+  .doc-head button{
+    margin-top:24px;min-height:48px;padding:12px 30px;font:inherit;font-weight:600;cursor:pointer;
+    color:#fff;background:#0b7575;border:0;border-radius:var(--r-pill);
+  }
+  .doc-head button:focus-visible{outline:2px solid #0b7575;outline-offset:3px}
+  .doc-head button:disabled{opacity:.6}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="Dental Compliance home"><img src="/images/logo.png" alt="" width="29" height="40"></a>
+    <div>
+      <p>Dental AI compliance screening, built by Dental Amplify</p>
+    </div>
+    <nav class="site-nav">
+      <a href="/use-cases">Use cases</a>
+      <a href="/blog">Blog</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/#demo">Screener</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc-head">
+  <div class="wrap">
+    <h1>Confirm your sign-up</h1>
+    <p id="message" role="status">Press the button to start getting three free scenarios a week.</p>
+    <button type="button" id="confirm">Yes, sign me up</button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    Built by a <b>GDC-registered dentist</b> and AI systems architect.
+    <div class="disc">
+      Screening tool, not legal advice. <a href="/terms">Terms and disclaimer</a> · <a href="/privacy">Privacy policy</a> · Built by Dental Amplify
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var message = document.getElementById('message');
+  var button = document.getElementById('confirm');
+  var title = document.querySelector('h1');
+  var token = location.hash.slice(1);
+
+  function end(heading, text) {
+    title.textContent = heading;
+    message.textContent = text;
+    button.hidden = true;
+  }
+  function badLink() {
+    end('That link has expired', 'Please sign up again at dentalcompliance.app/newsletter to get a new one.');
+  }
+  if (!token) return badLink();
+
+  button.addEventListener('click', function () {
+    button.disabled = true;
+    fetch('/api/newsletter/confirm', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: token })
+    }).then(function (res) {
+      if (res.ok) return end('You are signed up', 'Your scenarios will arrive in the next weekly email.');
+      if (res.status === 400) return badLink();
+      if (res.status === 409) {
+        return end('One more step', 'This address has opted out of all our emails before. Email support@dentalamplify.com and we will switch this one back on.');
+      }
+      message.textContent = 'Sorry, that did not work. Please try again in a few minutes.';
+      button.disabled = false;
+    }).catch(function () {
+      message.textContent = 'Sorry, we could not connect. Please try again.';
+      button.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
