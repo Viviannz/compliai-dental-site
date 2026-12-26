@@ -10,7 +10,8 @@ Source for **dentalcompliance.app**. Static site, no build step, deployed via Ne
 | `index.html` | Homepage. Contains the Pickaxe screener embed. |
 | `pricing.html` | Plans and free trial. Served at `/pricing`. Prices must match the Pickaxe access groups. |
 | `use-cases.html` | Library of dental AI use cases with verdicts. Served at `/use-cases`. |
-| `terms.html` | Terms, disclaimer, privacy policy, verdict key. Served at `/terms`. |
+| `terms.html` | Terms, disclaimer, verdict key. Served at `/terms`. |
+| `privacy.html` | Privacy policy. Served at `/privacy`. Update it if the screener's AI model, platform or plan changes. |
 | `blog/index.html` | Blog listing. Served at `/blog`. |
 | `blog/<slug>.html` | An individual post. Served at `/blog/<slug>`. |
 | `blog/POST-TEMPLATE.html` | Scaffolding for new posts. Not linked, not indexed. |

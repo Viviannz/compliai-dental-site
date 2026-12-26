@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy | CompliAI Dental</title>
+<meta name="description" content="How dentalcompliance.app and the Dental Compliance screener use personal data, and your rights under UK GDPR." />
+<meta name="theme-color" content="#ffffff" />
+<style>
+  :root{
+    --white:#ffffff;
+    --grey-1:#f5f5f7;
+    --grey-2:#fafafa;
+    --ink:#1d1d1f;
+    --ink-2:#424245;
+    --muted:#6e6e73;
+    --muted-2:#86868b;
+    --line:#e8e8ed;
+    --line-2:#d2d2d7;
+    --teal:#0f9e9e;
+    --teal-dark:#0c8585;
+    --teal-tint:#e6f6f6;
+    --green:#1a7f4b;
+    --amber:#a86a00;
+    --red:#c0392b;
+    --r-card:18px;
+    --r-pill:980px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  .doc{max-width:720px;margin:0 auto;padding:0 24px}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Header */
+  .site-header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.82);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-header .wrap{display:flex;align-items:center;gap:13px;height:60px}
+  .mark{display:flex;flex:none}
+  .mark img{display:block}
+  .site-header p{margin:0;font-size:12px;color:var(--muted-2);line-height:1.4}
+  .site-nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+  .site-nav a{font-size:14px;font-weight:500;color:var(--ink-2)}
+  .site-nav a:hover{color:var(--teal);text-decoration:none}
+
+  /* Title block */
+  .doc-head{padding:72px 0 40px;text-align:center;border-bottom:1px solid var(--line)}
+  .doc-head h1{
+    font-size:44px;line-height:1.1;margin:0 0 16px;
+    font-weight:700;letter-spacing:-.024em;color:var(--ink);
+  }
+  .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .meta span{
+    background:var(--grey-1);border:1px solid var(--line);color:var(--ink-2);
+    font-size:12.5px;font-weight:500;padding:6px 14px;border-radius:var(--r-pill);
+  }
+
+  /* Sections */
+  .sec{padding:56px 0;border-bottom:1px solid var(--line)}
+  .sec:last-of-type{border-bottom:none}
+  .num{
+    font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--teal);margin-bottom:10px;
+  }
+  .sec h3{font-size:30px;line-height:1.2;margin:0 0 22px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+  .sec h4{font-size:17px;margin:32px 0 12px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+  .sec p{margin:0 0 16px;font-size:16px;color:var(--ink-2)}
+  .sec ul{margin:0 0 16px;padding:0;list-style:none}
+  .sec li{
+    position:relative;font-size:16px;color:var(--ink-2);
+    padding:9px 0 9px 22px;border-bottom:1px solid var(--line);
+  }
+  .sec li:last-child{border-bottom:none}
+  .sec li::before{
+    content:"";position:absolute;left:4px;top:18px;
+    width:5px;height:5px;border-radius:50%;background:var(--line-2);
+  }
+  .sec li b{color:var(--ink);font-weight:600}
+
+  /* Callouts */
+  .callout{
+    background:var(--grey-1);border:1px solid var(--line);
+    border-radius:var(--r-card);padding:22px 24px;margin:0 0 26px;
+  }
+  .callout p{margin:0;font-size:16px;color:var(--ink)}
+  .callout.warn{background:#fdf6e8;border-color:#f0e0bd}
+  .callout.warn p{color:#6b5010}
+
+  /* Verdict key */
+  .keys{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 20px}
+  .key{
+    border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--grey-2);
+  }
+  .key .kt{
+    font-weight:600;font-size:11.5px;margin-bottom:6px;
+    display:flex;align-items:center;gap:8px;
+    letter-spacing:.07em;text-transform:uppercase;
+  }
+  .key .kt::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+  .key .kd{font-size:15px;color:var(--muted);line-height:1.55}
+  .key.green .kt{color:var(--green)}
+  .key.amber .kt{color:var(--amber)}
+  .key.red .kt{color:var(--red)}
+  .key.grey .kt{color:var(--muted)}
+
+  /* Footer */
+  .site-footer{
+    background:var(--white);border-top:1px solid var(--line);
+    color:var(--muted);padding:44px 0;text-align:center;font-size:14px;
+  }
+  .site-footer b{color:var(--ink);font-weight:600}
+  .site-footer .disc{
+    margin:16px auto 0;font-size:12px;color:var(--muted-2);
+    line-height:1.7;max-width:660px;
+  }
+
+  @media (max-width:640px){
+    .doc-head{padding:52px 0 32px}
+    .doc-head h1{font-size:31px}
+    .sec{padding:44px 0}
+    .sec h3{font-size:24px}
+    .site-header p{display:none}
+    .site-nav{gap:16px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="CompliAI Dental home"><img src="/images/logo.png" alt="" width="29" height="40"></a>
+    <div>
+      <p>Dental AI compliance screening, built by Dental Amplify</p>
+    </div>
+    <nav class="site-nav">
+      <a href="/use-cases">Use cases</a>
+      <a href="/blog">Blog</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/#demo">Screener</a>
+    </nav>
+  </div>
+</header>
+
+<div class="doc-head"><div class="doc">
+  <h1>Privacy policy</h1>
+  <div class="meta"><span>Version 2.0</span><span>Effective 26 December 2026</span><span>UK GDPR</span></div>
+</div></div>
+<div class="doc">
+<section class="sec" id="summary">
+  <h3>The short version</h3>
+  <ul>
+    <li>You can read this website without giving us any personal details.</li>
+    <li>If you use the screener, we handle your email address, what you type or upload, and the replies you get.</li>
+    <li>The screener runs on a platform called Pickaxe, which processes data in the United States.</li>
+    <li>We can read screener conversations. <b>Please never enter patient information.</b></li>
+    <li>Pickaxe may use screener conversations to train AI models. <b>You can object.</b></li>
+    <li>We do not sell your data.</li>
+  </ul>
+</section>
+<section class="sec" id="who">
+  <h3>Who we are</h3>
+  <p>This policy covers dentalcompliance.app and the screener on it, called Dental Compliance and also shown on this site as CompliAI Dental.</p>
+  <p>The data controller, meaning the person responsible for your data, is <b>Dr Vivian Onu-Nzegbulem, trading as Dental Amplify</b>.</p>
+  <p>Email: <a href="mailto:support@dentalamplify.com">support@dentalamplify.com</a></p>
+</section>
+<section class="sec" id="data">
+  <h3>What we collect and why</h3>
+  <h4>When you visit the website</h4>
+  <p>Our hosting company, Netlify, may record technical details such as your IP address, browser and the page requested. This keeps the site running and secure. Our lawful basis is legitimate interests.</p>
+  <h4>When you use the screener</h4>
+  <ul>
+    <li><b>Your email address,</b> to open your free trial or plan and to count your messages. Our lawful basis is contract, because you have asked for the service.</li>
+    <li><b>What you type, paste or upload, and the replies,</b> to produce your assessment. Our lawful basis is contract.</li>
+    <li><b>The same conversations,</b> when we check quality, fix problems or prevent misuse. Our lawful basis is legitimate interests.</li>
+    <li><b>Technical and usage details,</b> such as IP address, device, browser and time of use, to run and protect the service. Our lawful basis is legitimate interests.</li>
+  </ul>
+  <h4>When you pay for a plan</h4>
+  <p>Payments are handled by Stripe. We see your plan, payment status and billing contact details, but not your full card number. Our lawful basis is contract, and legal obligation for tax records.</p>
+  <h4>When you email us</h4>
+  <p>We use your email address and message to reply. Our lawful basis is legitimate interests.</p>
+  <p>If you use the screener on behalf of an employer or practice, we rely on legitimate interests where this policy says contract. You do not have to give us your details, but the trial and paid plans will not work without an email address.</p>
+</section>
+<section class="sec" id="patients">
+  <h3>Patient information</h3>
+  <div class="callout warn"><p>Do not enter patient names, records, images or anything else that could identify a patient. Use made-up or fully anonymised details.</p></div>
+  <p>The screener checks tools, scripts and workflows. It does not need patient data. If you enter some by mistake, email us straight away so we can arrange for it to be deleted, and follow your own practice's data breach procedure.</p>
+</section>
+<section class="sec" id="ai">
+  <h3>How the AI uses what you enter</h3>
+  <p>Pickaxe passes your messages to an AI model provider, which generates the reply. The screener currently uses Claude, an AI model made by Anthropic.</p>
+  <h4>Training, and your right to object</h4>
+  <p>On the Pickaxe plan we use, Pickaxe may use screener conversations to train AI models. Its lawful basis is legitimate interests.</p>
+  <div class="callout"><p><b>You have the right to object to this.</b> Email <a href="mailto:support@dentalamplify.com">support@dentalamplify.com</a> with the subject "No AI training" and the email address you use for the screener. We will pass your objection to Pickaxe and tell you the outcome.</p></div>
+  <h4>No decisions about you</h4>
+  <p>The verdicts assess tools and content, not people. We do not use the screener to make automated decisions about you.</p>
+</section>
+<section class="sec" id="sharing">
+  <h3>Who else handles your data</h3>
+  <ul>
+    <li><b>Pickaxe</b> runs the screener, its accounts and its conversation history. See the <a href="https://pickaxe.co/privacy">Pickaxe privacy policy</a>.</li>
+    <li><b>Anthropic</b> makes the AI model that generates the replies.</li>
+    <li><b>Stripe</b> handles payments and helps prevent fraud. See the <a href="https://stripe.com/gb/privacy">Stripe privacy policy</a>.</li>
+    <li><b>Netlify</b> hosts this website. See the <a href="https://www.netlify.com/privacy/">Netlify privacy policy</a>.</li>
+    <li><b>Our email provider</b> carries messages you send to us.</li>
+  </ul>
+  <p>We may also share data with professional advisers, or where the law requires it.</p>
+</section>
+<section class="sec" id="transfers">
+  <h3>Data outside the UK</h3>
+  <p>Pickaxe processes data mainly in the United States. Our other providers may also handle data there. UK law requires a safeguard for these transfers, such as the UK extension to the EU-US Data Privacy Framework or approved contract terms. Email us if you have questions about this.</p>
+</section>
+<section class="sec" id="retention">
+  <h3>How long we keep it</h3>
+  <ul>
+    <li><b>Screener account and conversations:</b> up to 12 months after you last use the screener, or sooner if you ask us to delete them.</li>
+    <li><b>Payment records:</b> as long as tax law requires.</li>
+    <li><b>Emails to us:</b> up to 2 years.</li>
+  </ul>
+  <p>Pickaxe may keep some records or backups for longer under its own policy.</p>
+</section>
+<section class="sec" id="cookies">
+  <h3>Cookies and similar storage</h3>
+  <p>We do not add advertising or analytics cookies of our own. Pages with the screener load tools from Pickaxe and Stripe, which can store the following in your browser:</p>
+  <ul>
+    <li><b>Pickaxe</b> entries (names starting PXE or px) keep you signed in and link your visits to your account.</li>
+    <li><b>Stripe</b> cookie (__stripe_mid) helps detect payment fraud.</li>
+    <li><b>Statsig</b> entries, set through the Pickaxe tool, are used for testing features and measuring use.</li>
+  </ul>
+  <p>You can clear or block these in your browser settings. The screener may then stop working or ask you to sign in again.</p>
+</section>
+<section class="sec" id="rights">
+  <h3>Your rights</h3>
+  <p>You can ask us to:</p>
+  <ul>
+    <li>give you a copy of your data</li>
+    <li>correct it or delete it</li>
+    <li>limit how we use it</li>
+    <li>move it to another service, where this applies</li>
+    <li>stop using it where we rely on legitimate interests</li>
+  </ul>
+  <p>Email <a href="mailto:support@dentalamplify.com">support@dentalamplify.com</a>. It is free, and we will normally reply within one month.</p>
+</section>
+<section class="sec" id="complaints">
+  <h3>Complaints</h3>
+  <p>You have the right to complain to us about how we use your data. Email <a href="mailto:support@dentalamplify.com">support@dentalamplify.com</a> with the subject "Data complaint". We will acknowledge it within 30 days, look into it without undue delay and tell you the outcome.</p>
+  <p>You can also complain to the UK regulator, the Information Commission (ICO), at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a> or on 0303 123 1113.</p>
+</section>
+<section class="sec" id="changes">
+  <h3>Changes to this policy</h3>
+  <p>We will post updates here and change the date at the top. If a change matters to people with an account, we will also email them.</p>
+</section>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    Built by a <b>GDC-registered dentist</b> and AI systems architect.
+    <div class="disc">
+      Screening tool, not legal advice. <a href="/terms">Terms and disclaimer</a> · <a href="/privacy">Privacy policy</a> · Built by Dental Amplify
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
